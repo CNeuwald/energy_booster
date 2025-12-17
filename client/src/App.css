@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.faixa-lateral {
+  width: 280px;
+  background-color: #bdbdbde8;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  max-width: 260px;
+  margin-bottom: 20px;
+}
+
+.faixa-lateral h2,
+.faixa-lateral p {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.faixa-lateral p.espaco {
+  margin-bottom: 30px; /* espaçamento extra */
+}
+
+.conteudo-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.conteudo-principal {
+  flex: 1;
+  background-color: #ffffff;
+  padding: 30px;
+}
+
+.texto-central {
+  margin-bottom: 30px;
+}
+
+.texto-central p {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.tabela-atividades {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.tabela-atividades th,
+.tabela-atividades td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.tabela-atividades th {
+  background-color: #f0f0f0;
+}
+
+.concluida {
+  text-decoration: line-through;
+  color: gray;
+}
+
+.btn-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.icon-trash {
+  width: 20px;
+  height: 20px;
+}
+
+.rodape {
+  background-color: #bdbdbde8;
+  padding: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+
