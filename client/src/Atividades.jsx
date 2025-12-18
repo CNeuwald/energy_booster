@@ -1,9 +1,11 @@
-import React, { useState } from 'react'
+import React from 'react'
+import { useOutletContext } from 'react-router-dom'
 import FormAtividades from './FormAtividades'
 import ListaAtividades from './ListaAtividades'
 
 function Atividades() {
-  const [atividades, setAtividades] = useState([])
+  // Consome o contexto vindo do App.jsx
+  const { atividades = [], setAtividades } = useOutletContext()
 
   const handleAdd = (atividade) => {
     const nova = { ...atividade, id: Date.now(), concluida: false }
@@ -35,4 +37,3 @@ function Atividades() {
 }
 
 export default Atividades
-

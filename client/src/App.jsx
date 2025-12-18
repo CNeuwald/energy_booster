@@ -1,11 +1,27 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import Rodape from './Rodape'
-import Navbar from './components/Navbar';
-
+import Navbar from './components/Navbar'
 import './App.css'
 
 function App() {
+  // Estado inicial: já carrega do LocalStorage
+  const [atividades, setAtividades] = useState(() => {
+    const dadosSalvos = localStorage.getItem('atividades')
+    return dadosSalvos ? JSON.parse(dadosSalvos) : []
+  })
+
+  // Sempre que atividades mudar, salva no LocalStorage
+  useEffect(() => {
+    localStorage.setItem('atividades', JSON.stringify(atividades))
+  }, [atividades])
+
+  // Função para limpar todas as atividades
+  const limparAtividades = () => {
+    setAtividades([])
+    localStorage.removeItem('atividades')
+  }
+
   return (
     <div className="app-container">
       {/* Sidebar */}
@@ -20,6 +36,11 @@ function App() {
           alcançáveis, que vão se transformar em hábitos positivos para o seu bem-estar físico e
           emocional.
         </p>
+
+        {/* Botão extra para limpar atividades */}
+        <button onClick={limparAtividades} className="btn-limpar">
+          Limpar todas as atividades
+        </button>
       </aside>
 
       {/* Conteúdo principal */}
@@ -34,7 +55,7 @@ function App() {
           </div>
 
           {/* Aqui o conteúdo muda conforme a rota */}
-          <Outlet />
+          <Outlet context={{ atividades, setAtividades }} />
         </main>
 
         {/* Rodapé fixo */}
