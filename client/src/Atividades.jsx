@@ -1,11 +1,13 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import FormAtividades from './FormAtividades'
 import ListaAtividades from './ListaAtividades'
 
 function Atividades() {
-  // Consome o contexto vindo do App.jsx
-  const { atividades = [], setAtividades } = useOutletContext()
+  const { atividades = [], setAtividades, editarAtividade } = useOutletContext()
+
+  const [modoEdicao, setModoEdicao] = useState(false)
+  const [atividadeParaEditar, setAtividadeParaEditar] = useState(null)
 
   const handleAdd = (atividade) => {
     const nova = { ...atividade, id: Date.now(), concluida: false }
@@ -24,13 +26,31 @@ function Atividades() {
     setAtividades(atividades.filter(a => a.id !== id))
   }
 
+  const iniciarEdicao = (atividade) => {
+    setModoEdicao(true)
+    setAtividadeParaEditar(atividade)
+  }
+
+  const handleEdit = (id, novosDados) => {
+    editarAtividade(id, novosDados)
+    setModoEdicao(false)
+    setAtividadeParaEditar(null)
+  }
+
   return (
     <>
-      <FormAtividades onAdd={handleAdd} />
+      <FormAtividades
+        onAdd={handleAdd}
+        onEdit={handleEdit}
+        modoEdicao={modoEdicao}
+        atividadeParaEditar={atividadeParaEditar}
+      />
+
       <ListaAtividades
         atividades={atividades}
         onToggle={handleToggle}
         onDelete={handleDelete}
+        onEditClick={iniciarEdicao}
       />
     </>
   )

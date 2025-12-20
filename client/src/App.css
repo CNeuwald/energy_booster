@@ -35,7 +35,7 @@ body {
 }
 
 .faixa-lateral p.espaco {
-  margin-bottom: 30px; /* espaçamento extra */
+  margin-bottom: 30px;
 }
 
 .conteudo-wrapper {
@@ -81,22 +81,38 @@ body {
   color: gray;
 }
 
-.btn-delete {
+/* --- BOTÕES DE AÇÃO (EDITAR + DELETAR) --- */
+
+.acoes-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-delete,
+.btn-edit {
   background: none;
   border: none;
   cursor: pointer;
+  padding: 4px;
 }
 
-.icon-trash {
+.icon-trash,
+.icon-edit {
   width: 20px;
   height: 20px;
 }
 
+/* --- RODAPÉ --- */
+
+
 .rodape {
-  background-color: #bdbdbde8;
-  padding: 15px;
+  width: 100%;
   text-align: center;
+  padding: 15px 0;
+  background-color: #bdbdbd; /* cinza */
   font-size: 14px;
+  color: #333;
+  margin-top: 20px;
 }
-
-

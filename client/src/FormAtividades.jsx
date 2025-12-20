@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 
-function FormAtividades({ onAdd }) {
+function FormAtividades({ onAdd, onEdit, atividadeParaEditar, modoEdicao }) {
   const [form, setForm] = useState({
     titulo: '',
     periodicidade: '',
@@ -8,31 +8,42 @@ function FormAtividades({ onAdd }) {
     categoria: ''
   })
 
-  // Atualiza os campos conforme o usuário digita
+  useEffect(() => {
+    if (modoEdicao && atividadeParaEditar) {
+      setForm({
+        titulo: atividadeParaEditar.titulo,
+        periodicidade: atividadeParaEditar.periodicidade,
+        duracao: atividadeParaEditar.duracao,
+        categoria: atividadeParaEditar.categoria
+      })
+    }
+  }, [modoEdicao, atividadeParaEditar])
+
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
-  // Envia o formulário
   const handleSubmit = (e) => {
     e.preventDefault()
+
     if (!form.titulo.trim()) {
       alert("O campo 'Atividade' é obrigatório.")
       return
     }
 
-    // Cria objeto da nova atividade
-    const novaAtividade = {
-      titulo: form.titulo,
-      periodicidade: form.periodicidade,
-      duracao: form.duracao,
-      categoria: form.categoria
+    if (modoEdicao) {
+      onEdit(atividadeParaEditar.id, form)
+    } else {
+      const novaAtividade = {
+        id: crypto.randomUUID(),
+        titulo: form.titulo,
+        periodicidade: form.periodicidade,
+        duracao: form.duracao,
+        categoria: form.categoria
+      }
+      onAdd(novaAtividade)
     }
 
-    // Chama função recebida via props
-    onAdd(novaAtividade)
-
-    // Reseta o formulário
     setForm({
       titulo: '',
       periodicidade: '',
@@ -68,7 +79,10 @@ function FormAtividades({ onAdd }) {
         value={form.categoria}
         onChange={handleChange}
       />
-      <button type="submit">Adicionar</button>
+
+      <button type="submit">
+        {modoEdicao ? 'Salvar Alterações' : 'Adicionar'}
+      </button>
     </form>
   )
 }
