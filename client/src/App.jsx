@@ -16,6 +16,14 @@ function App() {
     localStorage.setItem('atividades', JSON.stringify(atividades))
   }, [atividades])
 
+  // Função para editar atividade
+  const editarAtividade = (id, novosDados) => {
+    const atualizadas = atividades.map(a =>
+      a.id === id ? { ...a, ...novosDados } : a
+    )
+    setAtividades(atualizadas)
+  }
+
   // Função para limpar todas as atividades
   const limparAtividades = () => {
     setAtividades([])
@@ -24,7 +32,6 @@ function App() {
 
   return (
     <div className="app-container">
-      {/* Sidebar */}
       <aside className="faixa-lateral">
         <img src="/logo.png" alt="Logo" className="logo" />
         <h2>Bem-vindo(a)!</h2>
@@ -36,16 +43,11 @@ function App() {
           alcançáveis, que vão se transformar em hábitos positivos para o seu bem-estar físico e
           emocional.
         </p>
-
-        {/* Botão extra para limpar atividades */}
-        <button onClick={limparAtividades} className="btn-limpar">
-          Limpar todas as atividades
-        </button>
       </aside>
 
-      {/* Conteúdo principal */}
       <div className="conteudo-wrapper">
         <Navbar />
+
         <main className="conteudo-principal">
           <div className="texto-central">
             <h3>Reflita e defina a sua meta</h3>
@@ -54,11 +56,10 @@ function App() {
             <p>Que hábitos ou rotinas você gostaria de desenvolver ou aprimorar?</p>
           </div>
 
-          {/* Aqui o conteúdo muda conforme a rota */}
-          <Outlet context={{ atividades, setAtividades }} />
+          <Outlet context={{ atividades, setAtividades, editarAtividade }} />
         </main>
 
-        {/* Rodapé fixo */}
+        {/* Rodapé centralizado */}
         <Rodape />
       </div>
     </div>

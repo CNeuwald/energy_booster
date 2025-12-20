@@ -1,6 +1,6 @@
 import React from "react";
 
-function ListaAtividades({ atividades, onToggle, onDelete }) {
+function ListaAtividades({ atividades, onToggle, onDelete, onEditClick }) {
   return (
     <table className="min-w-full border-collapse border border-gray-300">
       <thead className="bg-gray-100">
@@ -23,24 +23,36 @@ function ListaAtividades({ atividades, onToggle, onDelete }) {
                 onChange={() => onToggle(a.id)}
               />
             </td>
-            <td
-              className={`border border-gray-300 px-4 py-2 ${
-                a.concluida ? "line-through text-gray-500" : ""
-              }`}
-            >
+
+            <td className={`border border-gray-300 px-4 py-2 ${a.concluida ? "line-through text-gray-500" : ""}`}>
               {a.titulo}
             </td>
+
             <td className="border border-gray-300 px-4 py-2">{a.periodicidade}</td>
             <td className="border border-gray-300 px-4 py-2">{a.duracao}</td>
             <td className="border border-gray-300 px-4 py-2">{a.categoria}</td>
+
+            {/* CORREÇÃO AQUI */}
             <td className="border border-gray-300 px-4 py-2 text-center">
-              <button
-                onClick={() => onDelete(a.id)}
-                className="btn-delete"
-              >
-                {/* usa uma imagem de lixeira em public/ ou estilize via CSS */}
-                <img src="/trash.png" alt="Excluir" className="icon-trash" /> 
-              </button>
+              <div style={{ display: "flex", gap: "8px", justifyContent: "center" }}>
+                
+                <button
+                  onClick={() => onEditClick(a)}
+                  className="btn-edit"
+                  title="Editar atividade"
+                >
+                  <img src="/pencil.png" alt="Editar" className="icon-edit" />
+                </button>
+
+                <button
+                  onClick={() => onDelete(a.id)}
+                  className="btn-delete"
+                  title="Excluir atividade"
+                >
+                  <img src="/trash.png" alt="Excluir" className="icon-trash" />
+                </button>
+
+              </div>
             </td>
           </tr>
         ))}
@@ -50,4 +62,3 @@ function ListaAtividades({ atividades, onToggle, onDelete }) {
 }
 
 export default ListaAtividades;
-
