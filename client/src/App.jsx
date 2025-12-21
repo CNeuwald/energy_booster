@@ -54,6 +54,7 @@ function App() {
             <p>Quais atividades que lhe motivam e transmitem sensação de felicidade?</p>
             <p>Que pequenas ações podem trazer mais energia e bem-estar?</p>
             <p>Que hábitos ou rotinas você gostaria de desenvolver ou aprimorar?</p>
+            <p>Liste suas atividades abaixo e comece a transformar sua rotina hoje mesmo!</p>
           </div>
 
           <Outlet context={{ atividades, setAtividades, editarAtividade }} />
